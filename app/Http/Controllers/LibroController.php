@@ -3,20 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Libro;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class LibroController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $libros = Libro::all();
-        return view('libros.index', compact('libros'));
-    }
+        $buscar = $request->input('buscar');
 
-    public function destroy(Libro $libro)
-    {
-        $libro->delete();
-        return redirect()->route('libros.index')->with('success', 'Libro eliminado correctamente.');
+        $libros = Libro::query()
+            ->when($buscar, function ($query, $buscar) {
+                $query->where('titulo', 'ilike', "%{$buscar}%")
+                      ->orWhere('autor', 'ilike', "%{$buscar}%");
+            })
+            ->orderBy('titulo')
+            ->get();
+
+        return view('libros.index', compact('libros', 'buscar'));
     }
 
     public function create()
@@ -24,38 +28,27 @@ class LibroController extends Controller
         return view('libros.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $datos = $request->validate([
             'titulo' => ['required', 'string', 'max:255'],
-            'autor'  => ['required', 'string', 'max:255'],
-            'stock'  => ['required', 'integer', 'min:0'],
+            'autor' => ['required', 'string', 'max:255'],
+            'stock' => ['required', 'integer', 'min:0'],
         ]);
 
-        Libro::create($validated);
+        Libro::create($datos);
 
         return redirect()
             ->route('libros.index')
-            ->with('success', 'Libro creado correctamente.');
+            ->with('status', 'Libro agregado correctamente.');
     }
 
-    public function edit(Libro $libro)
+    public function destroy(Libro $libro): RedirectResponse
     {
-        return view('libros.edit', compact('libro'));
-    }
-
-    public function update(Request $request, Libro $libro)
-    {
-        $validated = $request->validate([
-            'titulo' => ['required', 'string', 'max:255'],
-            'autor'  => ['required', 'string', 'max:255'],
-            'stock'  => ['required', 'integer', 'min:0'],
-        ]);
-
-        $libro->update($validated);
+        $libro->delete();
 
         return redirect()
             ->route('libros.index')
-            ->with('success', 'Libro actualizado correctamente.');
+            ->with('status', 'Libro eliminado correctamente.');
     }
 }

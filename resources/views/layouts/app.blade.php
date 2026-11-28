@@ -6,6 +6,7 @@
     <title>@yield('title', 'Gestor de Biblioteca')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col antialiased">
     <header class="bg-slate-900 text-stone-100 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -49,5 +50,10 @@
     <footer class="border-t border-stone-200 bg-white py-4 text-center text-xs text-slate-500">
         Gestor de Biblioteca · Laravel CRUD
     </footer>
+=======
+<body class="bg-stone-100 text-slate-900 min-h-screen">
+    <div class="max-w-5xl mx-auto p-6">
+        @yield('content')
+    </div>
 </body>
 </html>
