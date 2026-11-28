@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -50,10 +50,5 @@
     <footer class="border-t border-stone-200 bg-white py-4 text-center text-xs text-slate-500">
         Gestor de Biblioteca · Laravel CRUD
     </footer>
-=======
-<body class="bg-stone-100 text-slate-900 min-h-screen">
-    <div class="max-w-5xl mx-auto p-6">
-        @yield('content')
-    </div>
 </body>
 </html>
