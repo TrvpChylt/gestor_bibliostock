@@ -13,12 +13,6 @@
             <a href="{{ route('libros.index') }}" class="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
                 <span>Gestor de Biblioteca</span>
             </a>
-
-            <nav class="flex items-center gap-3 text-sm">
-                <a href="{{ route('libros.create') }}" class="px-3.5 py-1.5 rounded-md bg-amber-500 text-slate-950 font-medium hover:bg-amber-400 transition">
-                    + Nuevo libro
-                </a>
-            </nav>
         </div>
     </header>
 

@@ -10,74 +10,100 @@
                 Total registrados: <span class="font-semibold text-slate-700">{{ $libros->count() }}</span>
             </p>
         </div>
+
+        <a href="{{ route('libros.create') }}"
+           class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 transition">
+            + Agregar libro
+        </a>
     </div>
 
-    <div class="bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden">
-        @if ($libros->isEmpty())
-            <div class="p-10 text-center">
-                <p class="text-slate-600 font-medium">Aún no hay libros registrados en la biblioteca.</p>
-                <p class="text-sm text-slate-400 mt-1">Comienza agregando el primer ejemplar al catálogo.</p>
-                <a href="{{ route('libros.create') }}"
-                   class="mt-4 inline-flex items-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition">
-                    Crear primer libro
-                </a>
-            </div>
-        @else
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wider text-slate-500">
-                            <th class="py-3 px-4">Título</th>
-                            <th class="py-3 px-4">Autor</th>
-                            <th class="py-3 px-4">Categoría</th>
-                            <th class="py-3 px-4">Año de publicación</th>
-                            <th class="py-3 px-4">Disponibilidad</th>
-                            <th class="py-3 px-4 text-right">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-stone-100 text-sm">
-                        @foreach ($libros as $libro)
-                            <tr class="hover:bg-stone-50/70 transition">
-                                <td class="py-3.5 px-4 font-medium text-slate-900">{{ $libro->titulo }}</td>
-                                <td class="py-3.5 px-4 text-slate-600">{{ $libro->autor }}</td>
-                                <td class="py-3.5 px-4 text-slate-600">{{ $libro->categoria }}</td>
-                                <td class="py-3.5 px-4 text-slate-600">{{ $libro->anio_publicacion }}</td>
-                                <td class="py-3.5 px-4">
-                                    @if ($libro->stock > 0)
-                                        <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
-                                            {{ $libro->stock }} en stock
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 border border-amber-200">
-                                            Sin stock
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                                    <div class="inline-flex items-center gap-2">
-                                        <a href="{{ route('libros.edit', $libro) }}"
-                                           class="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-stone-100 transition">
-                                            Editar
-                                        </a>
+    @if ($libros->isEmpty())
+        <div class="bg-white rounded-xl border border-stone-200 shadow-sm p-10 text-center">
+            <p class="text-slate-600 font-medium">Aún no hay libros registrados en la biblioteca.</p>
+            <p class="text-sm text-slate-400 mt-1">Comienza agregando el primer ejemplar al catálogo.</p>
+            <a href="{{ route('libros.create') }}"
+               class="mt-4 inline-flex items-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition">
+                Crear primer libro
+            </a>
+        </div>
+    @else
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach ($libros as $libro)
+                <article class="bg-white rounded-xl border border-stone-200 shadow-xl overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                    {{-- Parte superior: representación visual del libro --}}
+                    <div class="relative h-44 bg-gradient-to-br from-slate-800 via-slate-900 to-stone-900 text-stone-100 flex">
+                        {{-- Lomo del libro --}}
+                        <div class="w-4 bg-amber-500/90 border-r border-amber-300/30 shrink-0"></div>
 
-                                        <form action="{{ route('libros.destroy', $libro) }}"
-                                              method="POST"
-                                              class="inline"
-                                              onsubmit="return confirm('¿Eliminar este libro?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                    class="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 transition">
-                                                Eliminar
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @endif
-    </div>
+                        {{-- Portada --}}
+                        <div class="flex-1 p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                                    {{ $libro->categoria }}
+                                </span>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-stone-400 mb-1">Ejemplar</p>
+                                <h2 class="text-base font-bold leading-snug line-clamp-2 text-white">
+                                    {{ $libro->titulo }}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Parte inferior: información del libro y acciones --}}
+                    <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                        <div class="space-y-2 text-sm">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-slate-400 block">Título</span>
+                                <p class="font-semibold text-slate-900">{{ $libro->titulo }}</p>
+                            </div>
+
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-slate-400 block">Autor</span>
+                                <p class="text-slate-700">{{ $libro->autor }}</p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1 text-xs text-slate-500">
+                                <span>Categoría: <strong class="text-slate-700">{{ $libro->categoria }}</strong></span>
+                                <span>Año: <strong class="text-slate-700">{{ $libro->anio_publicacion }}</strong></span>
+                            </div>
+
+                            <div class="pt-1">
+                                @if ($libro->stock > 0)
+                                    <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
+                                        {{ $libro->stock }} en stock
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 border border-amber-200">
+                                        Sin stock
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
+                            <a href="{{ route('libros.edit', $libro) }}"
+                               class="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-stone-100 transition">
+                                Editar
+                            </a>
+
+                            <form action="{{ route('libros.destroy', $libro) }}"
+                                  method="POST"
+                                  class="inline"
+                                  onsubmit="return confirm('¿Eliminar este libro?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 transition">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
 @endsection
