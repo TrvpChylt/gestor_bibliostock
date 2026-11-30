@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -11,14 +11,10 @@
     <header class="bg-slate-900 text-stone-100 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <a href="{{ route('libros.index') }}" class="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-bold">B</span>
                 <span>Gestor de Biblioteca</span>
             </a>
 
             <nav class="flex items-center gap-3 text-sm">
-                <a href="{{ route('libros.index') }}" class="px-3 py-1.5 rounded-md hover:bg-slate-800 transition">
-                    Catálogo
-                </a>
                 <a href="{{ route('libros.create') }}" class="px-3.5 py-1.5 rounded-md bg-amber-500 text-slate-950 font-medium hover:bg-amber-400 transition">
                     + Nuevo libro
                 </a>

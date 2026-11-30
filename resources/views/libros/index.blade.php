@@ -10,11 +10,6 @@
                 Total registrados: <span class="font-semibold text-slate-700">{{ $libros->count() }}</span>
             </p>
         </div>
-
-        <a href="{{ route('libros.create') }}"
-           class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 transition">
-            + Agregar libro
-        </a>
     </div>
 
     <div class="bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden">
@@ -34,6 +29,8 @@
                         <tr class="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wider text-slate-500">
                             <th class="py-3 px-4">Título</th>
                             <th class="py-3 px-4">Autor</th>
+                            <th class="py-3 px-4">Categoría</th>
+                            <th class="py-3 px-4">Año de publicación</th>
                             <th class="py-3 px-4">Disponibilidad</th>
                             <th class="py-3 px-4 text-right">Acciones</th>
                         </tr>
@@ -43,6 +40,8 @@
                             <tr class="hover:bg-stone-50/70 transition">
                                 <td class="py-3.5 px-4 font-medium text-slate-900">{{ $libro->titulo }}</td>
                                 <td class="py-3.5 px-4 text-slate-600">{{ $libro->autor }}</td>
+                                <td class="py-3.5 px-4 text-slate-600">{{ $libro->categoria }}</td>
+                                <td class="py-3.5 px-4 text-slate-600">{{ $libro->anio_publicacion }}</td>
                                 <td class="py-3.5 px-4">
                                     @if ($libro->stock > 0)
                                         <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">

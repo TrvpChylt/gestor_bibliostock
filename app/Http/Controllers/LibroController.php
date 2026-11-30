@@ -2,60 +2,58 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreLibroRequest;
+use App\Http\Requests\UpdateLibroRequest;
 use App\Models\Libro;
-use Illuminate\Http\Request;
 
 class LibroController extends Controller
 {
     public function index()
     {
-        $libros = Libro::all();
+        $libros = Libro::latest()->paginate(10);
+
         return view('libros.index', compact('libros'));
     }
 
+    // Crear un nuevo libro
     public function create()
     {
         return view('libros.create');
     }
 
-    public function store(Request $request)
+    // Guardar un nuevo libro
+    public function store(StoreLibroRequest $request)
     {
-        $validated = $request->validate([
-            'titulo' => ['required', 'string', 'max:255'],
-            'autor'  => ['required', 'string', 'max:255'],
-            'stock'  => ['required', 'integer', 'min:0'],
-        ]);
-
-        Libro::create($validated);
+        Libro::create($request->validated());
 
         return redirect()
             ->route('libros.index')
             ->with('success', 'Libro creado correctamente.');
     }
 
+    // Editar un libro existente
     public function edit(Libro $libro)
     {
         return view('libros.edit', compact('libro'));
     }
 
-    public function update(Request $request, Libro $libro)
+    // Actualizar un libro existente
+    public function update(UpdateLibroRequest $request, Libro $libro)
     {
-        $validated = $request->validate([
-            'titulo' => ['required', 'string', 'max:255'],
-            'autor'  => ['required', 'string', 'max:255'],
-            'stock'  => ['required', 'integer', 'min:0'],
-        ]);
-
-        $libro->update($validated);
+        $libro->update($request->validated());
 
         return redirect()
             ->route('libros.index')
             ->with('success', 'Libro actualizado correctamente.');
     }
 
+    // Eliminar un libro existente
     public function destroy(Libro $libro)
     {
         $libro->delete();
-        return redirect()->route('libros.index')->with('success', 'Libro eliminado correctamente.');
+
+        return redirect()
+            ->route('libros.index')
+            ->with('success', 'Libro eliminado correctamente.');
     }
 }

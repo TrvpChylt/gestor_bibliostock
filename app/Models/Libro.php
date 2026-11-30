@@ -12,5 +12,14 @@ class Libro extends Model
         'titulo',
         'autor',
         'stock',
+        'categoria',
+        'anio_publicacion',
+    ];
+
+    public const CATEGORIAS = [
+        'Literatura',
+        'Ciencia',
+        'Historia',
+        'Tecnología',
     ];
 }
