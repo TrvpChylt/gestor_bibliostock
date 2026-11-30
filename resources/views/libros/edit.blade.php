@@ -38,7 +38,7 @@
                         name="autor"
                         value="{{ old('autor', $libro->autor ?? '') }}"
                         required
-                        class="w-full rounded-lg border px-3.5 py-2 text-sm text-slate-900 focus:outline-none @error('autor') border-rose-400 bg-rose-50/40 focus:border-rose-500 @else border-stone-300 focus:border-slate-800 @enderror">
+                        class="w-full rounded-lg border px-3.5 py-2 text-sm text-slate-900 focus:outline-none @error('autor') border-rose-400 bg-rose-50/40 focus:border-rose-500 @else @enderror">
                     @error('autor')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
                     @enderror
@@ -49,7 +49,7 @@
                     <select id="categoria"
                             name="categoria"
                             required
-                            class="w-full rounded-lg border px-3.5 py-2 text-sm text-slate-900 bg-white focus:outline-none @error('categoria') border-rose-400 bg-rose-50/40 focus:border-rose-500 @else border-stone-300 focus:border-slate-800 @enderror">
+                            class="w-full rounded-lg border px-3.5 py-2 text-sm text-slate-900 bg-white focus:outline-none @error('categoria') border-rose-400 focus:border-rose-500 @else @enderror">
                         <option value="">Selecciona una categoría</option>
                         @foreach (\App\Models\Libro::CATEGORIAS as $categoria)
                             <option value="{{ $categoria }}" {{ old('categoria', $libro->categoria) === $categoria ? 'selected' : '' }}>
