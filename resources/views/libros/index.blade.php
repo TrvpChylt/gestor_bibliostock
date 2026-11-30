@@ -30,9 +30,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($libros as $libro)
                 <article class="bg-white rounded-xl border border-stone-200 shadow-xl overflow-hidden flex flex-col justify-between hover:shadow-md transition">
-                    {{-- Parte superior: representación visual del libro --}}
                     <div class="relative h-44 bg-gradient-to-br from-slate-800 via-slate-900 to-stone-900 text-stone-100 flex">
-                        {{-- Lomo del libro --}}
+                        
                         <div class="w-4 bg-amber-500/90 border-r border-amber-300/30 shrink-0"></div>
 
                         {{-- Portada --}}
