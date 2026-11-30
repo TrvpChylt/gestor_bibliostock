@@ -9,10 +9,39 @@
 
 <body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col antialiased">
     <header class="bg-slate-900 text-stone-100 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('libros.index') }}" class="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-bold">B</span>
                 <span>Gestor de Biblioteca</span>
             </a>
+
+            <nav class="flex flex-wrap items-center gap-2.5 text-sm">
+                @auth
+                    <a href="{{ route('libros.index') }}"
+                       class="px-3 py-1.5 rounded-md hover:bg-slate-800 transition">
+                        Catálogo
+                    </a>
+
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('users.create') }}"
+                           class="px-3.5 py-1.5 rounded-md  text-white font-medium hover:bg-amber-400 transition">
+                            + Nuevo usuario
+                        </a>
+                    @endif
+
+                    <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-stone-300">
+                        {{ auth()->user()->name }} · <strong class="text-amber-300">{{ auth()->user()->rol }}</strong>
+                    </span>
+
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit"
+                                class="px-3 py-1.5 rounded-md border border-slate-700 text-stone-200 hover:bg-slate-800 transition">
+                            Salir
+                        </button>
+                    </form>                    
+                @endauth
+            </nav>
         </div>
     </header>
 

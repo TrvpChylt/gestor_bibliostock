@@ -83,22 +83,40 @@
                         </div>
 
                         <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
-                            <a href="{{ route('libros.edit', $libro) }}"
-                               class="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-stone-100 transition">
-                                Editar
-                            </a>
+                            @if (auth()->check() && auth()->user()->isAdmin())
+                                <a href="{{ route('libros.edit', $libro) }}"
+                                class="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-stone-100 transition">
+                                    Editar
+                                </a>
 
-                            <form action="{{ route('libros.destroy', $libro) }}"
-                                  method="POST"
-                                  class="inline"
-                                  onsubmit="return confirm('¿Eliminar este libro?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                        class="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 transition">
-                                    Eliminar
-                                </button>
-                            </form>
+                                <form action="{{ route('libros.destroy', $libro) }}"
+                                    method="POST"
+                                    class="inline"
+                                    onsubmit="return confirm('¿Eliminar este libro?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 transition">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            @else
+                                @if ((int) session('comprado_libro_id') === $libro->id)
+                                    <button type="button"
+                                            disabled
+                                            class="rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white cursor-default">
+                                        Comprado
+                                    </button>
+                                @elseif ($libro->stock > 0)
+                                    <form action="{{ route('libros.comprar', $libro) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit"
+                                                class="rounded-md bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition">
+                                            Disponible
+                                        </button>
+                                    </form>
+                                @endif
+                            @endif
                         </div>
                     </div>
                 </article>
